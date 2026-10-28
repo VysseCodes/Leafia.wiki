@@ -73,17 +73,17 @@ A mod is one folder (zipped for download as `<id>-<version>.zip`). Each mod has 
 | `id` | lowercase, `a-z 0-9 -`; never changes between versions |
 | `version` | [semver](https://semver.org): bump the major number when settings or stored data change incompatibly |
 | `leafia` | lowest Leafia version that can install it |
-| `cars` | product prefix → firmware + which `patches/<set>` folder to use. Cars not listed are refused (see [overrides](/kb/leafia/patching#overrides)) |
+| `cars` | product prefix → firmware + which `patches/<set>` folder to use. Cars not listed are refused (see [overrides](/VysseCodes/Leafia/wiki/patching#overrides)) |
 | `system` | which head units it's for: make, model, year, region, firmware, platform, features… each a list or `"all"`. See [System requirements](#system-requirements) |
 | `requires` / `conflicts` | other mods, with optional version ranges: `"other-mod >=2.1 <3"` or `{"id": "other-mod", "version": "^2.1"}`. Ranges: `>=`, `>`, `<=`, `<`, `=`, `^` (same major), `~` (same minor), space-separated parts all must hold. A missing or too-old requirement isn't just an error: the Leafia app says which mod and version is needed and offers to install it (from a USB stick or adb). |
 | `parts` | optional pieces; `when` ties a part to a setting, so turning a setting off rebuilds without it; a part's own `system` leaves it out on units it doesn't fit |
-| `provides` | extension points: see [Hooks](/kb/leafia/hooks) |
+| `provides` | extension points: see [Hooks](/VysseCodes/Leafia/wiki/hooks) |
 | `on` | events the mod wants (boot, projection connected, a shortcut broadcast…) |
-| `logs` | which log lines belong to this mod: see [Logging](/kb/leafia/logging) |
+| `logs` | which log lines belong to this mod: see [Logging](/VysseCodes/Leafia/wiki/logging) |
 
 ## Hooks: declared, ordered, never hidden
 
-A mod with code names every [hook point](/kb/leafia/hook-maps) it hooks, and how:
+A mod with code names every [hook point](/VysseCodes/Leafia/wiki/hook-maps) it hooks, and how:
 
 ```json
 "hooks": {

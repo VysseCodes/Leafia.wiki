@@ -20,13 +20,13 @@ Leafia is a mod manager for Gen5W head units. Mods don't write to `/system` them
 |---|---|
 | **Leafia app** (`leafia.app`) | Mod list, settings pages drawn from each mod's `settings.json`, logs, updates. Always has its own app-menu tile and an "Open Leafia" ★-key choice (built in, not a mod). First version works on a car: it shows the hook runtime status and the installed mods. |
 | **leafiad** | Native root daemon (static ARM, no libc). Backup, merge, file swap, remount, dexopt. Talks to the app over a Unix socket and checks the caller's uid. Also runs with Android down (from a NEMESIS package or a rescue USB stick). |
-| **Hook runtime** | One change to `app_process` that lets mods hook Java methods in any app at runtime. Leafia chains every mod's hooks. See [Hooks](/kb/leafia/hooks). |
-| **Boot hook** | Starts leafiad at boot and runs the boot-loop guard. See [Installing Leafia](/kb/leafia/install). |
+| **Hook runtime** | One change to `app_process` that lets mods hook Java methods in any app at runtime. Leafia chains every mod's hooks. See [Hooks](/VysseCodes/Leafia/wiki/hooks). |
+| **Boot hook** | Starts leafiad at boot and runs the boot-loop guard. See [Installing Leafia](/VysseCodes/Leafia/wiki/install). |
 
 ## What happens when you enable a mod
 
 1. **Check**: the mod supports this car (product prefix and firmware) and its `requires` are met.
-2. **Baseline**: for each file the mod changes, find the stock original ([Patching](/kb/leafia/patching)). No baseline → stop and log why.
+2. **Baseline**: for each file the mod changes, find the stock original ([Patching](/VysseCodes/Leafia/wiki/patching)). No baseline → stop and log why.
 3. **Back up once**: the first time any mod touches a file, its stock copy goes to `/data/leafia/stock/`. It's never taken again.
 4. **Build**: rebuild the file from stock with *every* enabled mod applied in order. A file is never patched on top of a patched file.
 5. **Conflicts**: if two mods can't both apply, nothing is written; Leafia lists each mod and the reason.
@@ -50,7 +50,7 @@ Disabling a mod rebuilds the same files without it. Disabling every mod writes b
 
 ## Design rules
 
-- Your unit, your choice: Leafia warns, logs and asks, but overrides exist (see [Patching](/kb/leafia/patching)).
+- Your unit, your choice: Leafia warns, logs and asks, but overrides exist (see [Patching](/VysseCodes/Leafia/wiki/patching)).
 - Every failure is logged with the mod, the file and the reason.
 - Uninstall always gets back to the files you had before Leafia.
 - Mod authors describe; Leafia implements. Launcher entries, ★-key actions and Settings entries are settings in `mod.json`, not patches.

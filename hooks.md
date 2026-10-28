@@ -16,7 +16,7 @@ Patched files are hard to combine; hooks are not. Leafia offers three levels. Us
 
 1. **Extension points**: declare it in `mod.json`. No code.
 2. **Hooks**: Java code that runs before, after or instead of a stock method, in any app.
-3. **Patches**: hash-gated file changes, for native code and data files ([Patching](/kb/leafia/patching)).
+3. **Patches**: hash-gated file changes, for native code and data files ([Patching](/VysseCodes/Leafia/wiki/patching)).
 
 ## Extension points
 
@@ -88,8 +88,8 @@ public class ReconnectFix implements Hook {
 - Turning a mod off unloads its hooks at the next app start; no file rebuild needed.
 - `Leafia.settings(id)`, `Leafia.log(id, …)` and `Leafia.toast(…)` are available inside hooks.
 
-Not covered by hooks: native libraries (`.so`), feature/config files, and anything that runs before `app_process` (init services, kernel). Those stay [patches](/kb/leafia/patching).
+Not covered by hooks: native libraries (`.so`), feature/config files, and anything that runs before `app_process` (init services, kernel). Those stay [patches](/VysseCodes/Leafia/wiki/patching).
 
 ## Safety
 
-If the head unit fails to finish booting twice in a row, the boot guard turns the hook runtime off. A third failure restores stock files. See [Installing Leafia](/kb/leafia/install).
+If the head unit fails to finish booting twice in a row, the boot guard turns the hook runtime off. A third failure restores stock files. See [Installing Leafia](/VysseCodes/Leafia/wiki/install).

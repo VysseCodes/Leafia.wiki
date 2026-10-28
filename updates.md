@@ -40,5 +40,5 @@ adb shell "/system/bin/leafiad engine install /data/local/tmp/mod.zip --uuid <au
 
 ## Keys
 
-- **Mods**: each author's own key; the mod's UUID comes from it ([signing](/kb/leafia/mod-format#signing-author-keys-and-mod-uuids)). An update must carry the installed mod's UUID.
+- **Mods**: each author's own key; the mod's UUID comes from it ([signing](/VysseCodes/Leafia/wiki/mod-format#signing-author-keys-and-mod-uuids)). An update must carry the installed mod's UUID.
 - **Leafia**: one release key (UUID `7c8adfcb-bf60-88ac-9389-62e9d43728e1`), built into the engine. A release signed with anything else is refused, and its installer never runs. The private key is kept offline by the maintainer; losing it means a new key and a release that announces it (installed over adb).
